@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Rotana Management Dashboard',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Productivity/Dashboards',
     'summary': 'لوحة إدارة حية: مبيعات الشركات الفرعية (أوامر البيع المؤكدة)',
     'description': """

@@ -93,6 +93,11 @@
                         <button t-att-class="{'active': !state.consolidated}" t-on-click="() => this.setConsolidated(false)"><i class="fa fa-building-o"/> مستقل</button>
                     </div>
 
+                    <div class="rmd-toggle rmd-view-toggle" title="العملاء الخارجيون: تُستبعد المبيعات والمديونيات بين شركات روتانا نفسها (تُحسب مرتين لولا ذلك)">
+                        <button t-att-class="{'active': state.externalOnly}" t-on-click="() => this.setExternalOnly(true)"><i class="fa fa-users"/> عملاء خارجيون</button>
+                        <button t-att-class="{'active': !state.externalOnly}" t-on-click="() => this.setExternalOnly(false)"><i class="fa fa-exchange"/> مع الداخلي</button>
+                    </div>
+
                     <div class="rmd-presets">
                         <t t-foreach="presets" t-as="preset" t-key="preset.id">
                             <button class="rmd-chip"
@@ -110,6 +115,15 @@
 
                 <div class="rmd-error" t-if="state.error">
                     <i class="fa fa-exclamation-triangle"/> <span t-esc="state.error"/>
+                </div>
+
+                <div class="rmd-warn" t-if="warnings.length">
+                    <i class="fa fa-exclamation-circle"/> <strong>أسعار صرف مفقودة — لم تُحتسب هذه المبالغ في الأرقام المعروضة:</strong>
+                    <ul>
+                        <li t-foreach="warnings" t-as="w" t-key="w_index">
+                            عملة <span t-esc="w.currency"/> في شركة <span t-esc="w.company"/>: لا يوجد سعر صرف لعملة <span t-esc="w.missing"/> (التحويل إلى <span t-esc="w.target"/>)
+                        </li>
+                    </ul>
                 </div>
 
                 <div class="rmd-loading" t-if="showLoading">

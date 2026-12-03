@@ -175,6 +175,7 @@ class RotanaManagementDashboard extends Component {
             dateTo: ymd(to),
             selectedCompanies: [],     // فارغ = كل الشركات
             consolidated: false,       // الافتراضي: مستقل (موحّد = الشركة الأم تشمل فروعها)
+            externalOnly: true,        // استبعاد مبيعات/مديونيات شركات روتانا فيما بينها
             branches: null,            // بيانات شاشة تفاصيل الفروع
             branchLog: false,          // مقياس لوغاريتمي لمخطط الفروع
             companyMenu: false,
@@ -259,6 +260,12 @@ class RotanaManagementDashboard extends Component {
         return this.state.selectedCompanies.length ? this.state.selectedCompanies : false;
     }
 
+    /* أسعار صرف مفقودة: مبالغ هذه العملات لم تُحتسب في الأرقام المعروضة */
+    get warnings() {
+        const src = this.state.section === "branches" ? this.state.branches : this.state.data;
+        return (src && src.warnings) || [];
+    }
+
     scheduleRefresh() {
         if (this._dead) {
             return;
@@ -296,7 +303,7 @@ class RotanaManagementDashboard extends Component {
             const data = await this.orm.call(
                 "rotana.management.dashboard",
                 "get_branches_overview",
-                [this.state.dateFrom, this.state.dateTo, this.companyIdsParam]
+                [this.state.dateFrom, this.state.dateTo, this.companyIdsParam, this.state.externalOnly]
             );
             if (this._dead || seq !== this._seq) {
                 return;
@@ -328,7 +335,7 @@ class RotanaManagementDashboard extends Component {
             const data = await this.orm.call(
                 "rotana.management.dashboard",
                 "get_sales_overview",
-                [this.state.dateFrom, this.state.dateTo, this.companyIdsParam, this.state.consolidated]
+                [this.state.dateFrom, this.state.dateTo, this.companyIdsParam, this.state.consolidated, this.state.externalOnly]
             );
             if (this._dead || seq !== this._seq) {
                 return;
@@ -362,7 +369,7 @@ class RotanaManagementDashboard extends Component {
             const data = await this.orm.call(
                 "rotana.management.dashboard",
                 "get_company_details",
-                [company.id, this.state.dateFrom, this.state.dateTo, this.state.consolidated]
+                [company.id, this.state.dateFrom, this.state.dateTo, this.state.consolidated, this.state.externalOnly]
             );
             if (!this._dead && drawer.open && drawer.company && drawer.company.id === company.id) {
                 drawer.data = data;
@@ -469,6 +476,14 @@ class RotanaManagementDashboard extends Component {
             return;
         }
         this.state.consolidated = value;
+        this.loadData();
+    }
+
+    setExternalOnly(value) {
+        if (this.state.externalOnly === value) {
+            return;
+        }
+        this.state.externalOnly = value;
         this.loadData();
     }
 

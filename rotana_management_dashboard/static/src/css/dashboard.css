@@ -211,6 +211,8 @@
 .rmd-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(23,135,73,.18); border-top-color: var(--rmd-green-3); animation: rmd-spin .9s linear infinite; }
 @keyframes rmd-spin { to { transform: rotate(360deg); } }
 .rmd-error { margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(196,72,59,.10); border: 1px solid rgba(196,72,59,.35); color: #8f2f25; }
+.rmd-warn { margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(224,160,40,.12); border: 1px solid rgba(224,160,40,.45); color: #7a5410; }
+.rmd-warn ul { margin: 6px 0 0; padding-inline-start: 22px; }
 .rmd-empty { padding: 20px; color: var(--rmd-muted); text-align: center; }
 
 /* ---------- drawer ---------- */
