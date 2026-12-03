@@ -13,9 +13,7 @@ class ResUsers(models.Model):
     def _access_tracking_needed(self, vals):
         if self.env.context.get('install_mode'):
             return False
-        return any(
-            key in USER_FIELDS or key.startswith(('in_group_', 'sel_groups_'))
-            for key in vals)
+        return any(key in USER_FIELDS for key in vals)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -24,8 +22,7 @@ class ResUsers(models.Model):
             Log = self.env['rotana.access.log']
             for user in users.sudo():
                 Log._log(
-                    user, 'create', 'إنشاء مستخدم %s' % user.name,
-                    field_label='المجموعات',
+                    user, 'create', 'group_ids',
                     new=', '.join(sorted(user.group_ids.mapped('display_name'))),
                     target_user=user)
         return users
@@ -43,5 +40,5 @@ class ResUsers(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for user in self.sudo():
-                Log._log(user, 'unlink', 'حذف مستخدم %s' % user.name, target_user=user)
+                Log._log(user, 'unlink', target_user=user)
         return super().unlink()

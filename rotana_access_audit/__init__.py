@@ -18,9 +18,10 @@ def uninstall_hook(env):
     الإعدادات ← تقني ← المرفقات.
     """
     Log = env['rotana.access.log'].sudo()
-    fnames = ['id', 'log_date', 'actor_id', 'actor_name', 'actor_login', 'target_user_id',
-              'target_user_name', 'res_model', 'res_id', 'record_name', 'operation',
-              'field_label', 'old_value', 'new_value', 'description']
+    fnames = ['id', 'log_date', 'company_id', 'actor_id', 'actor_name', 'actor_login',
+              'target_user_id', 'target_user_name', 'res_model', 'res_id', 'record_name',
+              'operation', 'field_name', 'field_label', 'group_id', 'old_value', 'new_value',
+              'description']
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow(fnames)

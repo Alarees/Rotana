@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Rotana Access Audit',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Administration',
     'summary': 'تتبع تغييرات صلاحيات المستخدمين والمجموعات وحقوق الوصول (Access Rights)',
     'description': """

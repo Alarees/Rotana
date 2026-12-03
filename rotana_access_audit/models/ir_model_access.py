@@ -14,8 +14,7 @@ class IrModelAccess(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for rec in records.sudo():
-                Log._log(rec, 'create', 'إنشاء حق وصول %s' % rec.display_name,
-                         new=Log._summary(rec, ACCESS_FIELDS))
+                Log._log(rec, 'create', new=Log._summary(rec, ACCESS_FIELDS))
         return records
 
     def write(self, vals):
@@ -31,6 +30,5 @@ class IrModelAccess(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for rec in self.sudo():
-                Log._log(rec, 'unlink', 'حذف حق وصول %s' % rec.display_name,
-                         old=Log._summary(rec, ACCESS_FIELDS))
+                Log._log(rec, 'unlink', old=Log._summary(rec, ACCESS_FIELDS))
         return super().unlink()

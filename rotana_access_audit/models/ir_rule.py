@@ -15,8 +15,7 @@ class IrRule(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for rec in records.sudo():
-                Log._log(rec, 'create', 'إنشاء قاعدة سجلات %s' % rec.display_name,
-                         new=Log._summary(rec, RULE_FIELDS))
+                Log._log(rec, 'create', new=Log._summary(rec, RULE_FIELDS))
         return records
 
     def write(self, vals):
@@ -32,6 +31,5 @@ class IrRule(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for rec in self.sudo():
-                Log._log(rec, 'unlink', 'حذف قاعدة سجلات %s' % rec.display_name,
-                         old=Log._summary(rec, RULE_FIELDS))
+                Log._log(rec, 'unlink', old=Log._summary(rec, RULE_FIELDS))
         return super().unlink()

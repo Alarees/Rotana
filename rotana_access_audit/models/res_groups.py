@@ -17,8 +17,7 @@ class ResGroups(models.Model):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for group in groups.sudo():
-                Log._log(group, 'create', 'إنشاء مجموعة %s' % group.display_name,
-                         new=Log._summary(group, GROUP_FIELDS))
+                Log._log(group, 'create', new=Log._summary(group, GROUP_FIELDS))
         return groups
 
     def write(self, vals):
@@ -36,19 +35,16 @@ class ResGroups(models.Model):
             old_ids = before_users.get(group.id, set())
             new_ids = set(group[ufield].ids)
             for user in Users.browse(sorted(new_ids - old_ids)):
-                Log._log(group, 'group_add',
-                         'إضافة المستخدم %s إلى المجموعة %s' % (user.name, group.display_name),
-                         'المجموعات', new=group.display_name, target_user=user)
+                Log._log(group, 'group_add', 'group_ids', new=group.display_name,
+                         target_user=user, group=group)
             for user in Users.browse(sorted(old_ids - new_ids)):
-                Log._log(group, 'group_remove',
-                         'إزالة المستخدم %s من المجموعة %s' % (user.name, group.display_name),
-                         'المجموعات', old=group.display_name, target_user=user)
+                Log._log(group, 'group_remove', 'group_ids', old=group.display_name,
+                         target_user=user, group=group)
         return result
 
     def unlink(self):
         if not self.env.context.get('install_mode'):
             Log = self.env['rotana.access.log']
             for group in self.sudo():
-                Log._log(group, 'unlink', 'حذف مجموعة %s' % group.display_name,
-                         old=Log._summary(group, GROUP_FIELDS))
+                Log._log(group, 'unlink', old=Log._summary(group, GROUP_FIELDS))
         return super().unlink()

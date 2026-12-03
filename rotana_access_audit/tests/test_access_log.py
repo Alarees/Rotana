@@ -29,13 +29,14 @@ class TestAccessLog(TransactionCase):
         self.user.write({'group_ids': [(3, self.group_a.id)]})
         removed = self._group_logs('group_remove')
         self.assertEqual(len(removed), 1)
+        self.assertEqual(removed.group_id, self.group_a)
         self.assertIn('#%s' % self.group_a.id, removed.description)
 
     def test_log_is_read_only(self):
         self.user.write({'group_ids': [(4, self.group_a.id)]})
         log = self._group_logs('group_add')[:1]
         with self.assertRaises(UserError):
-            log.write({'description': 'x'})
+            log.write({'record_name': 'x'})
         with self.assertRaises(UserError):
             log.unlink()
 
@@ -46,3 +47,20 @@ class TestAccessLog(TransactionCase):
             [('name', 'like', 'rotana_access_audit_backup_%')], order='id desc', limit=1)
         self.assertTrue(attachment)
         self.assertIn('Audit target', attachment.raw.decode('utf-8-sig'))
+
+    def test_company_and_facts_are_stored(self):
+        self.user.write({'group_ids': [(4, self.group_a.id)]})
+        log = self._group_logs('group_add')[:1]
+        self.assertEqual(log.company_id, self.user.company_id)
+        self.assertEqual(log.field_name, 'group_ids')
+        self.assertEqual(log.new_value, self.group_a.display_name)
+        self.assertEqual(log.group_id, self.group_a)
+        # الوصف يُبنى من الوقائع عند العرض ولا يُخزَّن
+        self.assertIn(self.group_a.display_name, log.description)
+        self.assertFalse(self.Log._fields['description'].store)
+
+    def test_boolean_values_are_language_neutral(self):
+        self.user.write({'active': False})
+        log = self.Log.search([
+            ('target_user_id', '=', self.user.id), ('field_name', '=', 'active')], limit=1)
+        self.assertEqual((log.old_value, log.new_value), ('True', 'False'))
