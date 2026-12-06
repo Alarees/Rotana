@@ -457,7 +457,7 @@ class RotanaManagementDashboard(models.AbstractModel):
         """يرجع (sales, debt, paid) لكل شركة بعملة التقرير.
         sales/paid خلال الفترة، debt رصيد حتى d_to.
         المبيعات تُحوَّل بسعر تاريخ كل طلب؛ المديونية والسداد بسعر آخر يوم في الفترة.
-        المديونية تستثني ذمم شركات روتانا نفسها عند external_only."""
+        المديونية والمسدَّد يستثنيان ذمم شركات روتانا نفسها عند external_only."""
         Line = self.env['account.move.line'].sudo()
         sales, _unused = self._aggregate(
             companies, start, end, conv, granularity, d_to, external_only)
@@ -471,8 +471,10 @@ class RotanaManagementDashboard(models.AbstractModel):
             debt[company.id] += (balance or 0.0) * rate
 
         paid = defaultdict(float)
-        domain = self._ar_domain(companies) + [
-            ('move_id.move_type', '=', 'entry'),
+        # المسدَّد = كل رصيد دائن على ذمم العملاء: قيود اليومية (تشمل الدفعات والتسويات
+        # والقيد الافتتاحي) + الإشعارات الدائنة. الفواتير (out_invoice) لا تدخل لأن مدينها ليس سداداً.
+        domain = self._ar_domain(companies, external_only) + [
+            ('move_id.move_type', 'in', ('entry', 'out_refund')),
             ('date', '>=', d_from),
             ('date', '<=', d_to),
         ]
