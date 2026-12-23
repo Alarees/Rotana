@@ -1,0 +1,10 @@
+.o_rotana_dashboard {
+    .o_sd_fieldlist {
+        max-height: 320px;
+        overflow-y: auto;
+    }
+    .o_sd_table th {
+        white-space: nowrap;
+        background: var(--o-gray-200, #eee);
+    }
+}

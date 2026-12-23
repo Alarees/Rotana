@@ -5,3 +5,4 @@ graphify-out/
 # Python bytecode
 __pycache__/
 *.pyc
+rotana_management_dashboard/models/__pycache__/dashboard.cpython-312.pyc

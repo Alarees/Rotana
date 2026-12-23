@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_rotana_dashboard" model="report.paperformat">
+        <field name="name">Report Dashboard Landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">15</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_rotana_dashboard" model="ir.actions.report">
+        <field name="name">Report Dashboard</field>
+        <field name="model">rotana.report.dashboard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">rotana_reports_dashboard.report_rotana_dashboard</field>
+        <field name="report_file">rotana_reports_dashboard.report_rotana_dashboard</field>
+        <field name="paperformat_id" ref="paperformat_rotana_dashboard"/>
+    </record>
+</odoo>

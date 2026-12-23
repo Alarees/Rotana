@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rotana_inventory_dashboard" model="ir.actions.client">
+        <field name="name">Reports Dashboard</field>
+        <field name="tag">rotana_reports_dashboard.dashboard</field>
+        <field name="params" eval="{'dashboard': 'inventory'}"/>
+        <field name="context">{'dashboard': 'inventory'}</field>
+    </record>
+
+    <menuitem id="menu_rotana_inventory_dashboard"
+              name="Reports Dashboard"
+              parent="stock.menu_stock_root"
+              action="action_rotana_inventory_dashboard"
+              sequence="-1"
+              groups="stock.group_stock_user"/>
+</odoo>

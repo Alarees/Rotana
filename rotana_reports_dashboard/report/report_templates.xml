@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_rotana_dashboard">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" t-att-dir="'rtl' if rtl else 'ltr'" style="font-size: 11px;">
+                    <h3 class="text-center"><t t-out="result['title']"/></h3>
+                    <p class="text-center">
+                        From <t t-out="result['date_from']"/> To <t t-out="result['date_to']"/>
+                        - <t t-out="result['company']"/>
+                    </p>
+                    <t t-foreach="result['groups']" t-as="grp">
+                        <div t-if="grp['label']" style="background:#ddd; font-weight:bold; padding:3px 6px; margin-top:8px;">
+                            <t t-out="grp['label']"/>
+                        </div>
+                        <table class="table table-sm table-bordered" style="margin-bottom:6px;">
+                            <thead>
+                                <tr style="background:#eee;">
+                                    <th t-foreach="result['columns']" t-as="col"><t t-out="col['label']"/></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="grp['rows']" t-as="row">
+                                    <td t-foreach="row" t-as="cell"><t t-out="cell['d']"/></td>
+                                </tr>
+                                <tr t-if="grp['has_totals']" style="font-weight:bold; background:#f2f2f2;">
+                                    <td t-foreach="grp['totals']" t-as="tot"><t t-out="tot['d']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                    <table t-if="result['has_grand']" class="table table-sm table-bordered">
+                        <tbody>
+                            <tr style="font-weight:bold; background:#e6e6e6;">
+                                <td t-foreach="result['grand']" t-as="tot"><t t-out="tot['d']"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p t-if="result['truncated']" class="text-danger">
+                        Only the first 20,000 lines are shown. Please narrow the date range.
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

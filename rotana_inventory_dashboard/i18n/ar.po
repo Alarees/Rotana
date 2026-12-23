@@ -1,0 +1,87 @@
+# Arabic translation for rotana_inventory_dashboard
+# This file contains the translation of the following modules:
+#	* rotana_inventory_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Item Quantities by Warehouse"
+msgstr "كميات الأصناف في المخازن"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Product"
+msgstr "الصنف"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Opening Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "In"
+msgstr "وارد"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Out"
+msgstr "صادر"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Balance"
+msgstr "المتبقي"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Warehouse"
+msgstr "المخزن"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+#, python-format
+msgid "Warehouse: %s"
+msgstr "المخزن: %s"
+
+#. module: rotana_inventory_dashboard
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py
+msgid "Locations without warehouse"
+msgstr "مواقع بدون مخزن"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.ui.menu,name:rotana_inventory_dashboard.menu_rotana_inventory_dashboard
+#: model:ir.actions.client,name:rotana_inventory_dashboard.action_rotana_inventory_dashboard
+msgid "Reports Dashboard"
+msgstr "لوحة التقارير"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_company__show_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_config_settings__show_inventory_dashboard
+msgid "Show Inventory Dashboard Reports"
+msgstr "إظهار تقارير لوحة المخزون"
+
+#. module: rotana_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
+msgid "Inventory Dashboard Reports"
+msgstr "تقارير لوحة المخزون"
+
+#. module: rotana_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
+msgid "Reports Dashboard"
+msgstr "لوحة التقارير"
+
+#. module: rotana_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
+msgid "Show the item quantities dashboard (opening, in, out, balance per warehouse) when opening the Inventory app."
+msgstr "إظهار لوحة كميات الأصناف (الافتتاحي، الوارد، الصادر، المتبقي لكل مخزن) عند فتح تطبيق المخزون."
+

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="rotana_reports_dashboard.Dashboard">
+        <div class="o_rotana_dashboard h-100 overflow-auto p-3">
+            <t t-if="state.config and state.config.enabled">
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item" t-foreach="state.config.reports" t-as="rep" t-key="rep.key">
+                        <a href="#" class="nav-link" t-att-class="{ active: state.active === rep.key }"
+                           t-on-click.prevent="() => this.selectTab(rep.key)">
+                            <t t-esc="rep.title"/>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <label class="mb-0">From</label>
+                    <input type="date" class="form-control w-auto" t-model="state.dateFrom"/>
+                    <label class="mb-0">To</label>
+                    <input type="date" class="form-control w-auto" t-model="state.dateTo"/>
+                    <button class="btn btn-primary" t-on-click="() => this.loadReport()">Refresh</button>
+                    <button class="btn btn-light" t-on-click="() => this.setToday()">Today</button>
+                    <button class="btn btn-light" t-on-click="() => this.setMonth()">This Month</button>
+                    <span class="flex-grow-1"/>
+                    <button class="btn btn-secondary" t-on-click="() => this.togglePanel()">
+                        <i class="fa fa-columns"/> Columns
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="() => this.exportReport('pdf')">
+                        <i class="fa fa-file-pdf-o"/> PDF
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="() => this.exportReport('xlsx')">
+                        <i class="fa fa-file-excel-o"/> Excel
+                    </button>
+                </div>
+
+                <div t-if="state.panelOpen" class="card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Visible columns</h6>
+                                <ul class="list-group mb-2">
+                                    <li t-foreach="state.edit" t-as="col" t-key="col.path"
+                                        class="list-group-item d-flex align-items-center gap-2">
+                                        <span class="flex-grow-1">
+                                            <t t-esc="col.label"/>
+                                            <small class="text-muted ms-1" t-esc="col.path"/>
+                                        </span>
+                                        <button class="btn btn-sm btn-light"
+                                                t-att-disabled="col_index === 0"
+                                                t-on-click="() => this.moveColumn(col_index, -1)">
+                                            <i class="fa fa-arrow-up"/>
+                                        </button>
+                                        <button class="btn btn-sm btn-light"
+                                                t-att-disabled="col_index === state.edit.length - 1"
+                                                t-on-click="() => this.moveColumn(col_index, 1)">
+                                            <i class="fa fa-arrow-down"/>
+                                        </button>
+                                        <button class="btn btn-sm btn-light text-danger"
+                                                t-att-disabled="state.edit.length === 1"
+                                                t-on-click="() => this.removeColumn(col_index)">
+                                            <i class="fa fa-times"/>
+                                        </button>
+                                    </li>
+                                </ul>
+                                <button class="btn btn-primary" t-on-click="() => this.saveColumns()">Save &amp; Apply</button>
+                                <button class="btn btn-light ms-2" t-on-click="() => this.resetColumns()">Default columns</button>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Add a field</h6>
+                                <div class="mb-2">
+                                    <a href="#" t-on-click.prevent="() => this.openLevel('')">Main</a>
+                                    <t t-foreach="state.level.crumbs" t-as="cr" t-key="cr.path">
+                                        / <a href="#" t-on-click.prevent="() => this.openLevel(cr.path)"><t t-esc="cr.label"/></a>
+                                    </t>
+                                </div>
+                                <input class="form-control mb-2" placeholder="Search..." t-model="state.level.search"/>
+                                <ul class="list-group o_sd_fieldlist">
+                                    <li t-foreach="this.filteredFields" t-as="f" t-key="f.path"
+                                        class="list-group-item d-flex align-items-center gap-2">
+                                        <span class="flex-grow-1">
+                                            <t t-esc="f.label"/>
+                                            <small class="text-muted ms-1" t-esc="f.type"/>
+                                        </span>
+                                        <button class="btn btn-sm btn-outline-primary"
+                                                t-att-disabled="isSelected(f.path)"
+                                                t-on-click="() => this.addField(f)">
+                                            <i class="fa fa-plus"/>
+                                        </button>
+                                        <button t-if="f.drill" class="btn btn-sm btn-light"
+                                                t-on-click="() => this.openLevel(f.path)">
+                                            <i class="fa fa-chevron-right"/>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="state.report">
+                    <div class="d-flex flex-wrap gap-3 mb-3" t-if="state.report.has_grand">
+                        <div class="card px-3 py-2">
+                            <div class="text-muted">Rows</div>
+                            <div class="fs-4 fw-bold" t-esc="state.report.count"/>
+                        </div>
+                        <t t-foreach="state.report.columns" t-as="col" t-key="col.path">
+                            <div t-if="col.summable" class="card px-3 py-2">
+                                <div class="text-muted" t-esc="col.label"/>
+                                <div class="fs-4 fw-bold" t-esc="state.report.grand[col_index].d"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div t-if="state.report.truncated" class="alert alert-warning">
+                        Only the first 20,000 lines are shown. Please narrow the date range.
+                    </div>
+                    <div t-if="!state.report.groups.length" class="alert alert-info">No data for this period.</div>
+
+                    <t t-foreach="state.report.groups" t-as="grp" t-key="grp_index">
+                        <div t-if="grp.label" class="fw-bold p-2 bg-200 mt-3" t-esc="grp.label"/>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered o_sd_table">
+                                <thead>
+                                    <tr>
+                                        <th t-foreach="state.report.columns" t-as="col" t-key="col.path" t-esc="col.label"/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="grp.rows" t-as="row" t-key="row_index">
+                                        <td t-foreach="row" t-as="cell" t-key="cell_index"
+                                            t-att-class="cell.n !== null ? 'text-end' : ''" t-esc="cell.d"/>
+                                    </tr>
+                                    <tr t-if="grp.has_totals" class="fw-bold table-active">
+                                        <td t-foreach="grp.totals" t-as="tot" t-key="tot_index"
+                                            t-att-class="tot.n !== null ? 'text-end' : ''" t-esc="tot.d"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                    <table t-if="state.report.has_grand" class="table table-sm table-bordered">
+                        <tbody>
+                            <tr class="fw-bold table-active">
+                                <td t-foreach="state.report.grand" t-as="tot" t-key="tot_index"
+                                    t-att-class="tot.n !== null ? 'text-end' : ''" t-esc="tot.d"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </t>
+            <div t-if="state.config and !state.config.enabled and !state.config.redirect_action"
+                 class="alert alert-info m-3">
+                This dashboard is not enabled for the current company.
+            </div>
+        </div>
+    </t>
+</templates>

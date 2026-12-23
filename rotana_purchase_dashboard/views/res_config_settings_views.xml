@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_purchase_dashboard" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.rotana.purchase.dashboard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='purchase']" position="inside">
+                <block title="Purchase Dashboard Reports" name="rotana_purchase_dashboard_block">
+                    <setting id="show_purchase_dashboard_setting"
+                             string="Reports Dashboard"
+                             company_dependent="1"
+                             help="Show the reports dashboard (purchase orders, purchases by item, purchases by supplier) when opening the Purchase app.">
+                        <field name="show_purchase_dashboard"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

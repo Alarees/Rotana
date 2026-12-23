@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_trade_summary" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.rotana.trade.summary</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='stock']" position="inside">
+                <block title="Purchase &amp; Sales Summary" name="rotana_trade_summary_block">
+                    <setting id="show_trade_summary_dashboard_setting"
+                             string="Purchase &amp; Sales Summary App"
+                             company_dependent="1"
+                             help="Show the Purchase &amp; Sales Summary dashboard (purchased, received, billed, sold, delivered, invoiced and remaining per item) for this company.">
+                        <field name="show_trade_summary_dashboard"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

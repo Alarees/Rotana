@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rotana_report_dashboard_pref_user,rotana.report.dashboard.pref user,model_rotana_report_dashboard_pref,base.group_user,1,1,1,1
