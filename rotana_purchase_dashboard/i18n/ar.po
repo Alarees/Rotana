@@ -13,69 +13,54 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Purchase Orders"
 msgstr "أوامر الشراء"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Total Purchase Orders"
 msgstr "إجمالي أوامر الشراء"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Purchases by Item"
 msgstr "مشتريات الأصناف"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Item: "
 msgstr "الصنف: "
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Total of all items"
 msgstr "إجمالي كل الأصناف"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Purchases by Supplier"
 msgstr "مشتريات الموردين"
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Supplier: "
 msgstr "المورد: "
 
 #. module: rotana_purchase_dashboard
-#: code:addons/rotana_purchase_dashboard/models/dashboard.py
 msgid "Total of all suppliers"
 msgstr "إجمالي كل الموردين"
 
 #. module: rotana_purchase_dashboard
-#: model:ir.ui.menu,name:rotana_purchase_dashboard.menu_rotana_purchase_dashboard
-#: model:ir.actions.client,name:rotana_purchase_dashboard.action_rotana_purchase_dashboard
 msgid "Reports Dashboard"
 msgstr "لوحة التقارير"
 
 #. module: rotana_purchase_dashboard
-#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_company__show_purchase_dashboard
-#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_config_settings__show_purchase_dashboard
 msgid "Show Purchase Dashboard Reports"
 msgstr "إظهار تقارير لوحة المشتريات"
 
 #. module: rotana_purchase_dashboard
-#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
 msgid "Purchase Dashboard Reports"
 msgstr "تقارير لوحة المشتريات"
 
 #. module: rotana_purchase_dashboard
-#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
 msgid "Reports Dashboard"
 msgstr "لوحة التقارير"
 
 #. module: rotana_purchase_dashboard
-#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
 msgid "Show the reports dashboard (purchase orders, purchases by item, purchases by supplier) when opening the Purchase app."
 msgstr "إظهار لوحة التقارير (أوامر الشراء، مشتريات الأصناف، مشتريات الموردين) عند فتح تطبيق المشتريات."
 
