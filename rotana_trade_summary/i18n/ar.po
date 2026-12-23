@@ -80,4 +80,3 @@ msgstr "تطبيق ملخص المشتريات والمبيعات"
 #. module: rotana_trade_summary
 msgid "Show the Purchase & Sales Summary dashboard (purchased, received, billed, sold, delivered, invoiced and remaining per item) for this company."
 msgstr "إظهار لوحة ملخص المشتريات والمبيعات (المشترى والمستلم والمفوتر والمباع والمسلَّم والمفوتر والمتبقي لكل صنف) لهذه الشركة."
-

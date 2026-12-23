@@ -131,4 +131,3 @@ msgstr "تم عرض أول 20,000 سطر فقط. الرجاء تضييق الف�
 #. module: rotana_reports_dashboard
 msgid "No data for this period."
 msgstr "لا توجد بيانات في هذه الفترة."
-
