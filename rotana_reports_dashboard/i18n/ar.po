@@ -1,133 +1,322 @@
-# Arabic translation for rotana_reports_dashboard
+# Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* rotana_reports_dashboard
+# 	* rotana_reports_dashboard
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"Language: ar\n"
+"POT-Creation-Date: 2026-12-23 11:05+0000\n"
+"PO-Revision-Date: 2026-12-23 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: \n"
 
 #. module: rotana_reports_dashboard
-msgid "This dashboard is not enabled for the current company."
-msgstr "لوحة المعلومات هذه غير مفعّلة للشركة الحالية."
-
-#. module: rotana_reports_dashboard
-msgid "Unknown dashboard."
-msgstr "لوحة معلومات غير معروفة."
-
-#. module: rotana_reports_dashboard
-msgid "Unknown report."
-msgstr "تقرير غير معروف."
-
-#. module: rotana_reports_dashboard
-#, python-format
-msgid "Field path is too deep: %s"
-msgstr "مسار الحقل عميق جداً: %s"
-
-#. module: rotana_reports_dashboard
-#, python-format
-msgid "Field not available: %s"
-msgstr "الحقل غير متاح: %s"
-
-#. module: rotana_reports_dashboard
-#, python-format
-msgid "Too many columns (max %s)."
-msgstr "عدد الأعمدة كبير جداً (الحد الأقصى %s)."
-
-#. module: rotana_reports_dashboard
-msgid "Invalid date."
-msgstr "تاريخ غير صالح."
-
-#. module: rotana_reports_dashboard
-msgid "Please choose the date range."
-msgstr "الرجاء اختيار الفترة الزمنية."
-
-#. module: rotana_reports_dashboard
-msgid "The start date must not be after the end date."
-msgstr "يجب ألا يكون تاريخ البداية بعد تاريخ النهاية."
-
-#. module: rotana_reports_dashboard
-msgid "This field has no sub-fields."
-msgstr "هذا الحقل لا يحتوي على حقول فرعية."
-
-#. module: rotana_reports_dashboard
-msgid "Select at least one column."
-msgstr "اختر عموداً واحداً على الأقل."
-
-#. module: rotana_reports_dashboard
-msgid "Total"
-msgstr "الإجمالي"
-
-#. module: rotana_reports_dashboard
-#, python-format
-msgid "PDF supports up to %s columns. Hide some columns or export to Excel."
-msgstr "يدعم ملف PDF حتى %s أعمدة. أخفِ بعض الأعمدة أو صدّر إلى Excel."
-
-#. module: rotana_reports_dashboard
-msgid "Unknown export format."
-msgstr "صيغة تصدير غير معروفة."
-
-#. module: rotana_reports_dashboard
-msgid "From"
-msgstr "من"
-
-#. module: rotana_reports_dashboard
-msgid "To"
-msgstr "إلى"
-
-#. module: rotana_reports_dashboard
-msgid "Refresh"
-msgstr "تحديث"
-
-#. module: rotana_reports_dashboard
-msgid "Today"
-msgstr "اليوم"
-
-#. module: rotana_reports_dashboard
-msgid "This Month"
-msgstr "هذا الشهر"
-
-#. module: rotana_reports_dashboard
-msgid "Columns"
-msgstr "الأعمدة"
-
-#. module: rotana_reports_dashboard
-msgid "Visible columns"
-msgstr "الأعمدة الظاهرة"
-
-#. module: rotana_reports_dashboard
-msgid "Save & Apply"
-msgstr "حفظ وتطبيق"
-
-#. module: rotana_reports_dashboard
-msgid "Default columns"
-msgstr "الأعمدة الافتراضية"
-
-#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
 msgid "Add a field"
 msgstr "إضافة حقل"
 
 #. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Columns"
+msgstr "الأعمدة"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Default columns"
+msgstr "الأعمدة الافتراضية"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Excel"
+msgstr "إكسل"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Field not available: %s"
+msgstr "الحقل غير متاح: %s"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Field path is too deep: %s"
+msgstr "مسار الحقل عميق جدًا: %s"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/controllers/main.py:0
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "From"
+msgstr "من"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Invalid date."
+msgstr "تاريخ غير صالح."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
 msgid "Main"
 msgstr "الرئيسي"
 
 #. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "No data for this period."
+msgstr "لا توجد بيانات لهذه الفترة."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Only the first 20,000 lines are shown. Please narrow the date range."
+msgstr "يتم عرض أول 20,000 سطر فقط. يرجى تضييق نطاق التاريخ."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "PDF"
+msgstr "PDF"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/controllers/main.py:0
+msgid "PDF supports up to %s columns. Hide some columns or export to Excel."
+msgstr "يدعم PDF حتى %s عمودًا. أخفِ بعض الأعمدة أو صدّر إلى إكسل."
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Please choose the date range."
+msgstr "يرجى اختيار نطاق التاريخ."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model,name:rotana_reports_dashboard.model_rotana_report_dashboard
+msgid "Report Dashboard Engine"
+msgstr "محرك لوحة معلومات التقارير"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Rows"
+msgstr "الصفوف"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Save & Apply"
+msgstr "حفظ وتطبيق"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
 msgid "Search..."
 msgstr "بحث..."
 
 #. module: rotana_reports_dashboard
-msgid "Rows"
-msgstr "عدد السطور"
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Select at least one column."
+msgstr "اختر عمودًا واحدًا على الأقل."
 
 #. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "The start date must not be after the end date."
+msgstr "يجب ألا يكون تاريخ البداية بعد تاريخ النهاية."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "This dashboard is not enabled for the current company."
+msgstr "لوحة المعلومات هذه غير مفعّلة للشركة الحالية."
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "This field has no sub-fields."
+msgstr "هذا الحقل ليس له حقول فرعية."
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/controllers/main.py:0
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "To"
+msgstr "إلى"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Too many columns (max %s)."
+msgstr "عدد الأعمدة كبير جدًا (الحد الأقصى %s)."
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Unknown dashboard."
+msgstr "لوحة معلومات غير معروفة."
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/controllers/main.py:0
+msgid "Unknown export format."
+msgstr "صيغة تصدير غير معروفة."
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Unknown report."
+msgstr "تقرير غير معروف"
+
+#. module: rotana_reports_dashboard
+#. odoo-javascript
+#: code:addons/rotana_reports_dashboard/static/src/dashboard/dashboard.xml:0
+msgid "Visible columns"
+msgstr "الأعمدة المرئية"
+
+#. module: rotana_reports_dashboard
+#. odoo-python
+#: code:addons/rotana_reports_dashboard/models/dashboard.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__create_date
+msgid "Created on"
+msgstr "أنشىء في"
+
+#. module: rotana_reports_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_reports_dashboard.report_rotana_dashboard
+msgid "To"
+msgstr "إلى"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_report_rotana_reports_dashboard_report_rotana_dashboard__display_name
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__paths
+msgid "Paths"
+msgstr "المسارات"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_report_rotana_reports_dashboard_report_rotana_dashboard__id
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model,name:rotana_reports_dashboard.model_rotana_report_dashboard_pref
+msgid "Report Dashboard Column Preference"
+msgstr "تفضيلات أعمدة لوحة معلومات التقارير"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,help:rotana_reports_dashboard.field_rotana_report_dashboard_pref__paths
+msgid "JSON list of field paths, in display order"
+msgstr "قائمة JSON بمسارات الحقول، بترتيب العرض"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: rotana_reports_dashboard
+#: model:ir.actions.report,name:rotana_reports_dashboard.action_report_rotana_dashboard
+msgid "Report Dashboard"
+msgstr "لوحة معلومات التقارير"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model,name:rotana_reports_dashboard.model_report_rotana_reports_dashboard_report_rotana_dashboard
+msgid "Report Dashboard PDF"
+msgstr "لوحة معلومات التقارير PDF"
+
+#. module: rotana_reports_dashboard
+#: model:ir.model.fields,field_description:rotana_reports_dashboard.field_rotana_report_dashboard_pref__report_key
+msgid "Report Key"
+msgstr "مفتاح التقرير"
+
+#. module: rotana_reports_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_reports_dashboard.report_rotana_dashboard
+msgid "From"
+msgstr "من"
+
+#. module: rotana_reports_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_reports_dashboard.report_rotana_dashboard
 msgid "Only the first 20,000 lines are shown. Please narrow the date range."
-msgstr "تم عرض أول 20,000 سطر فقط. الرجاء تضييق الفترة الزمنية."
-
-#. module: rotana_reports_dashboard
-msgid "No data for this period."
-msgstr "لا توجد بيانات في هذه الفترة."
+msgstr "يتم عرض أول 20,000 سطر فقط. يرجى تضييق نطاق التاريخ."

@@ -1,66 +1,132 @@
-# Arabic translation for rotana_sales_dashboard
+# Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* rotana_sales_dashboard
+# 	* rotana_sales_dashboard
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"Language: ar\n"
+"POT-Creation-Date: 2026-12-23 11:01+0000\n"
+"PO-Revision-Date: 2026-12-23 11:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: \n"
 
 #. module: rotana_sales_dashboard
-msgid "Sales Invoices"
-msgstr "فواتير المبيعات"
-
-#. module: rotana_sales_dashboard
-msgid "Total Sales Invoices"
-msgstr "إجمالي فواتير المبيعات"
-
-#. module: rotana_sales_dashboard
-msgid "Sales by Item"
-msgstr "مبيعات الأصناف"
-
-#. module: rotana_sales_dashboard
-msgid "Item: "
-msgstr "الصنف: "
-
-#. module: rotana_sales_dashboard
-msgid "Total of all items"
-msgstr "إجمالي كل الأصناف"
-
-#. module: rotana_sales_dashboard
-msgid "Sales by Customer"
-msgstr "مبيعات العملاء"
-
-#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
 msgid "Customer: "
 msgstr "العميل: "
 
 #. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Item: "
+msgstr "الصنف: "
+
+#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Sales Invoices"
+msgstr "فواتير المبيعات"
+
+#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Sales by Customer"
+msgstr "المبيعات حسب العميل"
+
+#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Sales by Item"
+msgstr "المبيعات حسب الصنف"
+
+#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Total Sales Invoices"
+msgstr "إجمالي فواتير المبيعات"
+
+#. module: rotana_sales_dashboard
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
 msgid "Total of all customers"
-msgstr "إجمالي كل العملاء"
+msgstr "إجمالي جميع العملاء"
 
 #. module: rotana_sales_dashboard
-msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "Total of all items"
+msgstr "إجمالي جميع الأصناف"
 
 #. module: rotana_sales_dashboard
-msgid "Show Sales Dashboard Reports"
-msgstr "إظهار تقارير لوحة المبيعات"
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "items"
+msgstr "الأصناف"
 
 #. module: rotana_sales_dashboard
-msgid "Sales Dashboard Reports"
-msgstr "تقارير لوحة المبيعات"
+#. odoo-python
+#: code:addons/rotana_sales_dashboard/models/dashboard.py:0
+msgid "state"
+msgstr "الحالة"
 
 #. module: rotana_sales_dashboard
-msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_company__show_sales_dashboard
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_config_settings__show_sales_dashboard
+msgid "إظهار تقارير لوحة معلومات المبيعات"
+msgstr "إظهار تقارير لوحة معلومات المبيعات"
 
 #. module: rotana_sales_dashboard
-msgid "Show the reports dashboard (sales invoices, sales by item, sales by customer) when opening the Sales app."
-msgstr "إظهار لوحة التقارير (فواتير المبيعات، مبيعات الأصناف، مبيعات العملاء) عند فتح تطبيق المبيعات."
+#: model_terms:ir.ui.view,arch_db:rotana_sales_dashboard.res_config_settings_view_form_sales_dashboard
+msgid ""
+"إظهار لوحة معلومات التقارير (فواتير المبيعات، المبيعات حسب الصنف، المبيعات "
+"حسب العميل) عند فتح تطبيق المبيعات."
+msgstr ""
+"إظهار لوحة معلومات التقارير (فواتير المبيعات، المبيعات حسب الصنف، المبيعات "
+"حسب العميل) عند فتح تطبيق المبيعات."
 
+#. module: rotana_sales_dashboard
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_company__display_name
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_rotana_report_dashboard__display_name
+msgid "اسم العرض"
+msgstr "اسم العرض"
+
+#. module: rotana_sales_dashboard
+#: model:ir.model,name:rotana_sales_dashboard.model_res_company
+msgid "الشركات"
+msgstr "الشركات"
+
+#. module: rotana_sales_dashboard
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_company__id
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rotana_sales_dashboard.field_rotana_report_dashboard__id
+msgid "المُعرف"
+msgstr "المُعرف"
+
+#. module: rotana_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_sales_dashboard.res_config_settings_view_form_sales_dashboard
+msgid "تقارير لوحة معلومات المبيعات"
+msgstr "تقارير لوحة معلومات المبيعات"
+
+#. module: rotana_sales_dashboard
+#: model:ir.model,name:rotana_sales_dashboard.model_res_config_settings
+msgid "تهيئة الإعدادات"
+msgstr "تهيئة الإعدادات"
+
+#. module: rotana_sales_dashboard
+#: model:ir.actions.client,name:rotana_sales_dashboard.action_rotana_sales_dashboard
+#: model:ir.ui.menu,name:rotana_sales_dashboard.menu_rotana_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_sales_dashboard.res_config_settings_view_form_sales_dashboard
+msgid "لوحة معلومات التقارير"
+msgstr "لوحة معلومات التقارير"
+
+#. module: rotana_sales_dashboard
+#: model:ir.model,name:rotana_sales_dashboard.model_rotana_report_dashboard
+msgid "محرك لوحة معلومات التقارير"
+msgstr "محرك لوحة معلومات التقارير"

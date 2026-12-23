@@ -1,66 +1,132 @@
-# Arabic translation for rotana_purchase_dashboard
+# Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* rotana_purchase_dashboard
+# 	* rotana_purchase_dashboard
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"Language: ar\n"
+"POT-Creation-Date: 2026-12-23 11:02+0000\n"
+"PO-Revision-Date: 2026-12-23 11:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: \n"
 
 #. module: rotana_purchase_dashboard
-msgid "Purchase Orders"
-msgstr "أوامر الشراء"
-
-#. module: rotana_purchase_dashboard
-msgid "Total Purchase Orders"
-msgstr "إجمالي أوامر الشراء"
-
-#. module: rotana_purchase_dashboard
-msgid "Purchases by Item"
-msgstr "مشتريات الأصناف"
-
-#. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
 msgid "Item: "
 msgstr "الصنف: "
 
 #. module: rotana_purchase_dashboard
-msgid "Total of all items"
-msgstr "إجمالي كل الأصناف"
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
 
 #. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "Purchases by Item"
+msgstr "المشتريات حسب الصنف"
+
+#. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
 msgid "Purchases by Supplier"
-msgstr "مشتريات الموردين"
+msgstr "المشتريات حسب المورد"
 
 #. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
 msgid "Supplier: "
 msgstr "المورد: "
 
 #. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "Total Purchase Orders"
+msgstr "إجمالي أوامر الشراء"
+
+#. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "Total of all items"
+msgstr "إجمالي جميع الأصناف"
+
+#. module: rotana_purchase_dashboard
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
 msgid "Total of all suppliers"
-msgstr "إجمالي كل الموردين"
+msgstr "إجمالي جميع الموردين"
 
 #. module: rotana_purchase_dashboard
-msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "items"
+msgstr "الأصناف"
 
 #. module: rotana_purchase_dashboard
-msgid "Show Purchase Dashboard Reports"
-msgstr "إظهار تقارير لوحة المشتريات"
+#. odoo-python
+#: code:addons/rotana_purchase_dashboard/models/dashboard.py:0
+msgid "state"
+msgstr "الحالة"
 
 #. module: rotana_purchase_dashboard
-msgid "Purchase Dashboard Reports"
-msgstr "تقارير لوحة المشتريات"
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_company__show_purchase_dashboard
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_config_settings__show_purchase_dashboard
+msgid "إظهار تقارير لوحة معلومات المشتريات"
+msgstr "إظهار تقارير لوحة معلومات المشتريات"
 
 #. module: rotana_purchase_dashboard
-msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
+msgid ""
+"إظهار لوحة معلومات التقارير (أوامر الشراء، المشتريات حسب الصنف، المشتريات "
+"حسب المورد) عند فتح تطبيق المشتريات."
+msgstr ""
+"إظهار لوحة معلومات التقارير (أوامر الشراء، المشتريات حسب الصنف، المشتريات "
+"حسب المورد) عند فتح تطبيق المشتريات."
 
 #. module: rotana_purchase_dashboard
-msgid "Show the reports dashboard (purchase orders, purchases by item, purchases by supplier) when opening the Purchase app."
-msgstr "إظهار لوحة التقارير (أوامر الشراء، مشتريات الأصناف، مشتريات الموردين) عند فتح تطبيق المشتريات."
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_company__display_name
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_rotana_report_dashboard__display_name
+msgid "اسم العرض"
+msgstr "اسم العرض"
 
+#. module: rotana_purchase_dashboard
+#: model:ir.model,name:rotana_purchase_dashboard.model_res_company
+msgid "الشركات"
+msgstr "الشركات"
+
+#. module: rotana_purchase_dashboard
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_company__id
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rotana_purchase_dashboard.field_rotana_report_dashboard__id
+msgid "المُعرف"
+msgstr "المُعرف"
+
+#. module: rotana_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
+msgid "تقارير لوحة معلومات المشتريات"
+msgstr "تقارير لوحة معلومات المشتريات"
+
+#. module: rotana_purchase_dashboard
+#: model:ir.model,name:rotana_purchase_dashboard.model_res_config_settings
+msgid "تهيئة الإعدادات"
+msgstr "تهيئة الإعدادات"
+
+#. module: rotana_purchase_dashboard
+#: model:ir.actions.client,name:rotana_purchase_dashboard.action_rotana_purchase_dashboard
+#: model:ir.ui.menu,name:rotana_purchase_dashboard.menu_rotana_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_purchase_dashboard.res_config_settings_view_form_purchase_dashboard
+msgid "لوحة معلومات التقارير"
+msgstr "لوحة معلومات التقارير"
+
+#. module: rotana_purchase_dashboard
+#: model:ir.model,name:rotana_purchase_dashboard.model_rotana_report_dashboard
+msgid "محرك لوحة معلومات التقارير"
+msgstr "محرك لوحة معلومات التقارير"
