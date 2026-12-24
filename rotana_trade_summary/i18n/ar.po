@@ -24,7 +24,6 @@ msgid "Config Settings"
 msgstr "تهيئة الإعدادات"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Delivered"
 msgstr "تم التوصيل"
 
@@ -37,52 +36,42 @@ msgid "ID"
 msgstr "المُعرف"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Pending Billing"
 msgstr "في انتظار الفوترة"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Pending Delivery"
 msgstr "في انتظار التوصيل"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Pending Invoicing"
 msgstr "في انتظار إصدار الفاتورة"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Pending Receipt"
 msgstr "في انتظار الاستلام"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Product"
 msgstr "المنتج"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Purchase & Sales Summary"
 msgstr "ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Purchase Billed"
 msgstr "المشتريات المفوترة"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Purchased"
 msgstr "تم الشراء"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Received"
 msgstr "تم الاستلام"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Remaining (Purchased - Sold)"
 msgstr "المتبقي (المشتريات - المبيعات)"
 
@@ -91,7 +80,6 @@ msgid "Report Dashboard Engine"
 msgstr "محرك لوحة معلومات التقارير"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Sales Invoiced"
 msgstr "المبيعات المفوترة"
 
@@ -100,17 +88,14 @@ msgid "Show Purchase & Sales Summary Dashboard"
 msgstr "إظهار لوحة معلومات ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Sold"
 msgstr "تم البيع"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "Unit: %s"
 msgstr "الوحدة: %s"
 
 #. module: rotana_trade_summary
-#. odoo-python
 msgid "uom_id"
 msgstr "uom_id"
 
@@ -127,5 +112,5 @@ msgid "Purchase & Sales Summary App"
 msgstr "تطبيق ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
-msgid "Purchase & Sales Summary"
-msgstr "ملخص المشتريات والمبيعات"
+msgid "Warehouse Balance (end of period)"
+msgstr "رصيد المخزن (حتى نهاية الفترة)"
