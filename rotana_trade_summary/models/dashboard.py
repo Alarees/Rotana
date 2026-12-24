@@ -37,6 +37,8 @@ class RotanaReportDashboard(models.AbstractModel):
                                             'summable': True, 'per_unit': True}),
                         ('remaining', {'label': _("Remaining (Purchased - Sold)"), 'type': 'float',
                                        'summable': True, 'per_unit': True}),
+                        ('on_hand', {'label': _("Warehouse Balance (end of period)"), 'type': 'float',
+                                     'summable': True, 'per_unit': True}),
                         ('pending_receipt', {'label': _("Pending Receipt"), 'type': 'float',
                                              'summable': True, 'per_unit': True}),
                         ('pending_bill', {'label': _("Pending Billing"), 'type': 'float',
@@ -50,7 +52,7 @@ class RotanaReportDashboard(models.AbstractModel):
                     ]),
                     'default': ['default_code', 'product_id', 'uom_id',
                                 'purchased', 'received', 'purchase_billed',
-                                'sold', 'delivered', 'sales_invoiced', 'remaining'],
+                                'sold', 'delivered', 'sales_invoiced', 'remaining', 'on_hand'],
                 }),
             ]),
         }
@@ -63,11 +65,14 @@ class RotanaReportDashboard(models.AbstractModel):
         Orders are selected by *order date* inside the period; received / delivered /
         invoiced are the quantities of those orders up to today.
         Remaining = purchased - sold.
+        Warehouse balance = quantity in internal locations at the end of the period
+        (all done moves up to the end date; moves between internal locations cancel out).
         """
         start, end = self._day_bounds(date_from, date_to)
         company = self.env.company
         PurchaseLine = self.env['purchase.order.line']
         SaleLine = self.env['sale.order.line']
+        MoveLine = self.env['stock.move.line']
         data = defaultdict(lambda: defaultdict(float))
         products = {}
 
@@ -109,6 +114,22 @@ class RotanaReportDashboard(models.AbstractModel):
                 ('sold', 'product_uom_qty'), ('delivered', 'qty_delivered'),
                 ('sales_invoiced', 'qty_invoiced')]))
 
+        # warehouse balance at the end of the period: net quantity that entered
+        # internal locations from outside, minus what left them, up to the end date
+        on_hand = defaultdict(float)
+        if MoveLine.has_access('read') and products:
+            moves = MoveLine._read_group(
+                [('state', '=', 'done'), ('company_id', '=', company.id),
+                 ('date', '<=', end), ('product_id', 'in', list(products))],
+                ['product_id', 'location_id', 'location_dest_id'],
+                ['quantity_product_uom:sum'])
+            for product, src, dst, qty in moves:
+                src_in, dst_in = src.usage == 'internal', dst.usage == 'internal'
+                if dst_in and not src_in:
+                    on_hand[product.id] += qty
+                elif src_in and not dst_in:
+                    on_hand[product.id] -= qty
+
         recs = self.env['product.product'].browse(list(products)).with_context(display_default_code=False)
         by_id = {p.id: p for p in recs}
         items = []
@@ -130,6 +151,7 @@ class RotanaReportDashboard(models.AbstractModel):
                     'delivered': d['delivered'],
                     'sales_invoiced': d['sales_invoiced'],
                     'remaining': purchased - sold,
+                    'on_hand': float(on_hand.get(pid, 0.0)),
                     'pending_receipt': purchased - d['received'],
                     'pending_bill': purchased - d['purchase_billed'],
                     'pending_delivery': sold - d['delivered'],
