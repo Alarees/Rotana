@@ -1,71 +1,144 @@
-# Arabic translation for rotana_inventory_dashboard
+# Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* rotana_inventory_dashboard
+# 	* rotana_inventory_dashboard
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 14:44+0000\n"
+"PO-Revision-Date: 2026-12-24 09:48+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 3.10\n"
 
 #. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.model,name:rotana_inventory_dashboard.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.model,name:rotana_inventory_dashboard.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_company__display_name
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_rotana_report_dashboard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rotana_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_company__id
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_config_settings__id
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_rotana_report_dashboard__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "In"
+msgstr "في"
+
+#. module: rotana_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
+msgid "Inventory Dashboard Reports"
+msgstr "تقارير لوحة معلومات المخزون"
+
+#. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
 msgid "Item Quantities by Warehouse"
-msgstr "كميات الأصناف في المخازن"
+msgstr "كميات الأصناف حسب المستودع"
 
 #. module: rotana_inventory_dashboard
-msgid "Product"
-msgstr "الصنف"
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "Locations without warehouse"
+msgstr "المواقع بدون مستودع"
 
 #. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
 msgid "Opening Balance"
 msgstr "الرصيد الافتتاحي"
 
 #. module: rotana_inventory_dashboard
-msgid "In"
-msgstr "وارد"
-
-#. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
 msgid "Out"
-msgstr "صادر"
+msgstr "خارج"
 
 #. module: rotana_inventory_dashboard
-msgid "Balance"
-msgstr "المتبقي"
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "Product"
+msgstr "المنتج"
 
 #. module: rotana_inventory_dashboard
-msgid "Warehouse"
-msgstr "المخزن"
+#: model:ir.model,name:rotana_inventory_dashboard.model_rotana_report_dashboard
+msgid "Report Dashboard Engine"
+msgstr "محرك لوحة معلومات التقارير"
 
 #. module: rotana_inventory_dashboard
-#, python-format
-msgid "Warehouse: %s"
-msgstr "المخزن: %s"
-
-#. module: rotana_inventory_dashboard
-msgid "Locations without warehouse"
-msgstr "مواقع بدون مخزن"
-
-#. module: rotana_inventory_dashboard
+#: model:ir.actions.client,name:rotana_inventory_dashboard.action_rotana_inventory_dashboard
+#: model:ir.ui.menu,name:rotana_inventory_dashboard.menu_rotana_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
 msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+msgstr "لوحة معلومات التقارير"
 
 #. module: rotana_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_company__show_inventory_dashboard
+#: model:ir.model.fields,field_description:rotana_inventory_dashboard.field_res_config_settings__show_inventory_dashboard
 msgid "Show Inventory Dashboard Reports"
-msgstr "إظهار تقارير لوحة المخزون"
+msgstr "إظهار تقارير لوحة معلومات المخزون"
 
 #. module: rotana_inventory_dashboard
-msgid "Inventory Dashboard Reports"
-msgstr "تقارير لوحة المخزون"
+#: model_terms:ir.ui.view,arch_db:rotana_inventory_dashboard.res_config_settings_view_form_inventory_dashboard
+msgid ""
+"Show the item quantities dashboard (opening, in, out, balance per "
+"warehouse) when opening the Inventory app."
+msgstr ""
+"إظهار لوحة معلومات كميات الأصناف (الافتتاحي، الوارد، الصادر، الرصيد لكل "
+"مستودع) عند فتح تطبيق المخزون."
 
 #. module: rotana_inventory_dashboard
-msgid "Reports Dashboard"
-msgstr "لوحة التقارير"
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "Warehouse"
+msgstr "المستودع"
 
 #. module: rotana_inventory_dashboard
-msgid "Show the item quantities dashboard (opening, in, out, balance per warehouse) when opening the Inventory app."
-msgstr "إظهار لوحة كميات الأصناف (الافتتاحي، الوارد، الصادر، المتبقي لكل مخزن) عند فتح تطبيق المخزون."
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "Warehouse: %s"
+msgstr "المستودع: %s"
 
+#. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "categ_id"
+msgstr "التصنيف"
+
+#. module: rotana_inventory_dashboard
+#. odoo-python
+#: code:addons/rotana_inventory_dashboard/models/dashboard.py:0
+msgid "uom_id"
+msgstr "وحدة القياس"
+
+msgid "Warehouse Balance (end of period)"
+msgstr "رصيد المخزن (حتى نهاية الفترة)"
