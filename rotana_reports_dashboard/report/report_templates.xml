@@ -3,48 +3,80 @@
     <template id="report_rotana_dashboard">
         <t t-call="web.html_container">
             <t t-call="web.internal_layout">
-                <!-- the more columns, the smaller the font, so that all of them fit on the page -->
+                <!-- Dynamic font size based on number of columns -->
                 <t t-set="ncols" t-value="len(result['columns'])"/>
-                <t t-set="font_px" t-value="11 if ncols &lt;= 10 else (9 if ncols &lt;= 14 else (8 if ncols &lt;= 18 else 6))"/>
-                <t t-set="table_style" t-value="'margin-bottom:6px; width:100%; font-size:%spx;%s' % (font_px, ' table-layout:fixed;' if ncols &gt; 10 else '')"/>
-                <div class="page" t-att-dir="'rtl' if rtl else 'ltr'" t-attf-style="font-size: {{ font_px }}px;">
+                <t t-set="font_px"
+                   t-value="11 if ncols &lt;= 10 else (9 if ncols &lt;= 14 else (8 if ncols &lt;= 18 else 6))"/>
+                <!-- Dynamic table style without Python % formatting -->
+                <t t-set="table_style"
+                   t-value="'margin-bottom:6px; width:100%; font-size:' + str(font_px) + 'px;' + (' table-layout:fixed;' if ncols &gt; 10 else '')"/>
+                <div class="page"
+                     t-att-dir="'rtl' if rtl else 'ltr'"
+                     t-att-style="'font-size:' + str(font_px) + 'px;'">
                     <style>
-                        .o_rotana_pdf th, .o_rotana_pdf td { padding: 2px 3px !important; word-wrap: break-word; }
+                        .o_rotana_pdf th,
+                        .o_rotana_pdf td {
+                            padding: 2px 3px !important;
+                            word-wrap: break-word;
+                        }
                     </style>
-                    <h3 class="text-center"><t t-out="result['title']"/></h3>
+                    <h3 class="text-center">
+                        <t t-out="result['title']"/>
+                    </h3>
                     <p class="text-center">
-                        From <t t-out="result['date_from']"/> To <t t-out="result['date_to']"/>
-                        - <t t-out="result['company']"/>
+                        From
+                        <t t-out="result['date_from']"/>
+                        To
+                        <t t-out="result['date_to']"/>
+                        -
+                        <t t-out="result['company']"/>
                     </p>
                     <t t-foreach="result['groups']" t-as="grp">
-                        <div t-if="grp['label']" style="background:#ddd; font-weight:bold; padding:3px 6px; margin-top:8px;">
+                        <div t-if="grp['label']"
+                             style="background:#ddd; font-weight:bold; padding:3px 6px; margin-top:8px;">
                             <t t-out="grp['label']"/>
                         </div>
-                        <table class="table table-sm table-bordered o_rotana_pdf" t-att-style="table_style">
+                        <table class="table table-sm table-bordered o_rotana_pdf"
+                               t-att-style="table_style">
                             <thead>
                                 <tr style="background:#eee;">
-                                    <th t-foreach="result['columns']" t-as="col"><t t-out="col['label']"/></th>
+                                    <th t-foreach="result['columns']" t-as="col">
+                                        <t t-out="col['label']"/>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr t-foreach="grp['rows']" t-as="row">
-                                    <td t-foreach="row" t-as="cell"><t t-out="cell['d']"/></td>
+                                    <td t-foreach="row" t-as="cell">
+                                        <t t-out="cell['d']"/>
+                                    </td>
                                 </tr>
-                                <tr t-if="grp['has_totals']" style="font-weight:bold; background:#f2f2f2;">
-                                    <td t-foreach="grp['totals']" t-as="tot"><t t-out="tot['d']"/></td>
+                                <tr t-if="grp['has_totals']"
+                                    style="font-weight:bold; background:#f2f2f2;">
+                                    <td t-foreach="grp['totals']" t-as="tot">
+                                        <t t-out="tot['d']"/>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </t>
-                    <table t-if="result['has_grand']" class="table table-sm table-bordered o_rotana_pdf" t-att-style="table_style">
+                    <!-- Grand totals -->
+                    <table t-if="result['has_grand']"
+                           class="table table-sm table-bordered o_rotana_pdf"
+                           t-att-style="table_style">
                         <tbody>
                             <tr style="font-weight:bold; background:#e6e6e6;">
-                                <td t-foreach="result['grand']" t-as="tot"><t t-out="tot['d']"/></td>
+                                <td t-foreach="result['grand']" t-as="tot">
+                                    <t t-out="tot['d']"/>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
-                    <p t-if="result['truncated']" class="text-danger">
-                        Only the first 20,000 lines are shown. Please narrow the date range.
+                    <!-- Truncation warning -->
+                    <p t-if="result['truncated']"
+                       class="text-danger">
+                        Only the first 20,000 lines are shown.
+                        Please narrow the date range.
                     </p>
                 </div>
             </t>
