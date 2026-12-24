@@ -16,132 +16,105 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: rotana_trade_summary
-#: model:ir.model,name:rotana_trade_summary.model_res_company
 msgid "Companies"
 msgstr "الشركات"
 
 #. module: rotana_trade_summary
-#: model:ir.model,name:rotana_trade_summary.model_res_config_settings
 msgid "Config Settings"
 msgstr "تهيئة الإعدادات"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Delivered"
 msgstr "تم التوصيل"
 
 #. module: rotana_trade_summary
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_company__display_name
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_config_settings__display_name
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_rotana_report_dashboard__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
 #. module: rotana_trade_summary
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_company__id
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_config_settings__id
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_rotana_report_dashboard__id
 msgid "ID"
 msgstr "المُعرف"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Pending Billing"
 msgstr "في انتظار الفوترة"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Pending Delivery"
 msgstr "في انتظار التوصيل"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Pending Invoicing"
 msgstr "في انتظار إصدار الفاتورة"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Pending Receipt"
 msgstr "في انتظار الاستلام"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Product"
 msgstr "المنتج"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Purchase & Sales Summary"
 msgstr "ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Purchase Billed"
 msgstr "المشتريات المفوترة"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Purchased"
 msgstr "تم الشراء"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Received"
 msgstr "تم الاستلام"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Remaining (Purchased - Sold)"
 msgstr "المتبقي (المشتريات - المبيعات)"
 
 #. module: rotana_trade_summary
-#: model:ir.model,name:rotana_trade_summary.model_rotana_report_dashboard
 msgid "Report Dashboard Engine"
 msgstr "محرك لوحة معلومات التقارير"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Sales Invoiced"
 msgstr "المبيعات المفوترة"
 
 #. module: rotana_trade_summary
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_company__show_trade_summary_dashboard
-#: model:ir.model.fields,field_description:rotana_trade_summary.field_res_config_settings__show_trade_summary_dashboard
 msgid "Show Purchase & Sales Summary Dashboard"
 msgstr "إظهار لوحة معلومات ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Sold"
 msgstr "تم البيع"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "Unit: %s"
 msgstr "الوحدة: %s"
 
 #. module: rotana_trade_summary
 #. odoo-python
-#: code:addons/rotana_trade_summary/models/dashboard.py:0
 msgid "uom_id"
 msgstr "uom_id"
 
 #. module: rotana_trade_summary
-#: model_terms:ir.ui.view,arch_db:rotana_trade_summary.res_config_settings_view_form_trade_summary
 msgid ""
 "Show the Purchase & Sales Summary dashboard (purchased, received, billed, "
 "sold, delivered, invoiced and remaining per item) for this company."
@@ -150,13 +123,9 @@ msgstr ""
 "المباع، الموصل، المفوتر والمتبقي لكل صنف) لهذه الشركة."
 
 #. module: rotana_trade_summary
-#: model_terms:ir.ui.view,arch_db:rotana_trade_summary.res_config_settings_view_form_trade_summary
 msgid "Purchase & Sales Summary App"
 msgstr "تطبيق ملخص المشتريات والمبيعات"
 
 #. module: rotana_trade_summary
-#: model:ir.actions.client,name:rotana_trade_summary.action_rotana_trade_summary_dashboard
-#: model:ir.ui.menu,name:rotana_trade_summary.menu_rotana_trade_summary_root
-#: model_terms:ir.ui.view,arch_db:rotana_trade_summary.res_config_settings_view_form_trade_summary
 msgid "Purchase & Sales Summary"
 msgstr "ملخص المشتريات والمبيعات"
