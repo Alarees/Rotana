@@ -7,7 +7,6 @@ from odoo import _, http
 from odoo.exceptions import UserError
 from odoo.http import content_disposition, request
 
-PDF_MAX_COLUMNS = 10
 XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
 
@@ -25,9 +24,6 @@ class RotanaReportsDashboardController(http.Controller):
             return request.make_response(self._build_xlsx(
                 result, request.env['res.lang']._lang_get(request.env.lang or 'en_US').direction == 'rtl'), headers)
         if fmt == 'pdf':
-            if len(result['columns']) > PDF_MAX_COLUMNS:
-                raise UserError(_("PDF supports up to %s columns. Hide some columns or export to Excel.",
-                                  PDF_MAX_COLUMNS))
             pdf, _type = request.env['ir.actions.report']._render_qweb_pdf(
                 'rotana_reports_dashboard.action_report_rotana_dashboard', [],
                 data={'dashboard': params['dashboard'], 'report_key': params['report_key'],
