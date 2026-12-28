@@ -1,0 +1,244 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rotana_intercompany_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 11:00+0000\n"
+"PO-Revision-Date: 2026-12-28 11:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Billed Purchase Amount"
+msgstr "مبلغ المشتريات المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Billed Purchase Qty"
+msgstr "كمية المشتريات المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Billed purchases exceed invoiced sales"
+msgstr "المشتريات المفوترة تتجاوز المبيعات المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.actions.client,name:rotana_intercompany_dashboard.action_rotana_intercompany_dashboard
+#: model:ir.ui.menu,name:rotana_intercompany_dashboard.menu_rotana_intercompany_dashboard
+#: model_terms:ir.ui.view,arch_db:rotana_intercompany_dashboard.view_company_form_rotana_ic
+msgid "Center Reconciliation"
+msgstr "مطابقة المركز"
+
+#. module: rotana_intercompany_dashboard
+#: model:res.groups,name:rotana_intercompany_dashboard.group_intercompany_user
+msgid "Center Reconciliation User"
+msgstr "مستخدم مطابقة المركز"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model,name:rotana_intercompany_dashboard.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Difference Note"
+msgstr "ملاحظة الفرق"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_res_company__display_name
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_rotana_report_dashboard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields.selection,name:rotana_intercompany_dashboard.selection__res_company__rotana_ic_role__distribution
+msgid "Distribution Center"
+msgstr "مركز التوزيع"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Distribution Center: "
+msgstr "مركز التوزيع: "
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_res_company__id
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_rotana_report_dashboard__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Invoiced Amount Difference"
+msgstr "فرق المبلغ المفوتر"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Invoiced Qty Difference"
+msgstr "فرق الكمية المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Invoiced Sales Amount"
+msgstr "مبلغ المبيعات المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Invoiced Sales Qty"
+msgstr "كمية المبيعات المفوترة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Matched"
+msgstr "متطابق"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Negative amount, check prices"
+msgstr "مبلغ سالب، تحقق من الأسعار"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Order Qty Difference"
+msgstr "فرق كمية الطلب"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Price difference"
+msgstr "فرق السعر"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Product"
+msgstr "المنتج"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields.selection,name:rotana_intercompany_dashboard.selection__res_company__rotana_ic_role__production
+msgid "Production Center"
+msgstr "مركز الإنتاج"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Production Center: "
+msgstr "مركز الإنتاج: "
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Purchase Amount"
+msgstr "مبلغ المشتريات"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Purchase Qty"
+msgstr "كمية المشتريات"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Purchase bills missing"
+msgstr "فواتير المشتريات مفقودة"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_res_company__rotana_ic_role
+msgid "Reconciliation Role"
+msgstr "دور المطابقة"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model,name:rotana_intercompany_dashboard.model_rotana_report_dashboard
+msgid "Report Dashboard Engine"
+msgstr "محرك لوحة معلومات التقارير"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Sales Amount"
+msgstr "مبلغ المبيعات"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Sales Qty"
+msgstr "كمية المبيعات"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Sales and purchase orders differ"
+msgstr "أوامر البيع والشراء مختلفة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "Sales not fully invoiced"
+msgstr "المبيعات غير مفوترة بالكامل"
+
+#. module: rotana_intercompany_dashboard
+#: model:ir.model.fields,field_description:rotana_intercompany_dashboard.field_res_company__show_intercompany_dashboard
+msgid "Show Intercompany Dashboard"
+msgstr "إظهار لوحة معلومات الشركات الشقيقة"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "You are not allowed to open this dashboard."
+msgstr "غير مسموح لك بفتح لوحة المعلومات هذه."
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "diff_qty"
+msgstr "diff_qty"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "note"
+msgstr "note"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "pur_inv_qty"
+msgstr "pur_inv_qty"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "pur_qty"
+msgstr "pur_qty"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "sale_inv_qty"
+msgstr "sale_inv_qty"
+
+#. module: rotana_intercompany_dashboard
+#. odoo-python
+#: code:addons/rotana_intercompany_dashboard/models/dashboard.py:0
+msgid "uom_id"
+msgstr "uom_id"
