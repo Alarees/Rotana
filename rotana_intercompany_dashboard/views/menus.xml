@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rotana_intercompany_dashboard" model="ir.actions.client">
+        <field name="name">Center Reconciliation</field>
+        <field name="tag">rotana_reports_dashboard.dashboard</field>
+        <field name="params" eval="{'dashboard': 'intercompany'}"/>
+        <field name="context">{'dashboard': 'intercompany'}</field>
+    </record>
+
+    <menuitem id="menu_rotana_intercompany_dashboard"
+              name="Center Reconciliation"
+              action="action_rotana_intercompany_dashboard"
+              groups="rotana_intercompany_dashboard.group_intercompany_user"/>
+</odoo>
