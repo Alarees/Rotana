@@ -44,7 +44,7 @@ class RotanaReportDashboard(models.AbstractModel):
             'redirect_action': False,
             'reports': OrderedDict([
                 ('reconciliation', {
-                    'title': "Purchases vs Center Sales" if is_dc else "Sales vs Center Purchases",
+                    'title': _("Purchases vs Center Sales") if is_dc else _("Sales vs Center Purchases"),
                     'provider': '_intercompany_rows',
                     'group_totals': True,
                     'show_grand': True,
