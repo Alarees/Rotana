@@ -32,6 +32,18 @@
                     </button>
                 </div>
 
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <input type="search" class="form-control o_rd_search" placeholder="Search..."
+                           t-att-value="state.search" t-on-input="(ev) => this.onSearch(ev)"/>
+                    <t t-foreach="Object.values(state.filters)" t-as="flt" t-key="flt.path">
+                        <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.removeFilter(flt.path)">
+                            <i class="fa fa-filter"/> <t t-esc="flt.label"/> <i class="fa fa-times"/>
+                        </button>
+                    </t>
+                    <button t-if="state.search or state.sort or Object.keys(state.filters).length"
+                            class="btn btn-sm btn-light" t-on-click="() => this.clearAll()">Clear all</button>
+                </div>
+
                 <div t-if="state.panelOpen" class="card mb-3">
                     <div class="card-body">
                         <div class="row">
@@ -112,18 +124,25 @@
                     <div t-if="state.report.truncated" class="alert alert-warning">
                         Only the first 20,000 lines are shown. Please narrow the date range.
                     </div>
-                    <div t-if="!state.report.groups.length" class="alert alert-info">No data for this period.</div>
 
-                    <t t-foreach="state.report.groups" t-as="grp" t-key="grp_index">
-                        <div t-if="grp.label" class="fw-bold p-2 bg-200 mt-3" t-esc="grp.label"/>
-                        <div class="table-responsive">
-                            <table class="table table-sm table-bordered o_sd_table">
-                                <thead>
-                                    <tr>
-                                        <th t-foreach="state.report.columns" t-as="col" t-key="col.path" t-esc="col.label"/>
+                    <div class="o_rd_scroll">
+                        <table class="table table-sm table-bordered o_sd_table mb-0">
+                            <thead>
+                                <tr>
+                                    <th t-foreach="state.report.columns" t-as="col" t-key="col.path"
+                                        role="button" t-on-click="() => this.openColumn(col)">
+                                        <t t-esc="col.label"/>
+                                        <i t-if="state.sort and state.sort.path === col.path"
+                                           t-attf-class="fa ms-1 {{ state.sort.dir === 'asc' ? 'fa-sort-asc' : 'fa-sort-desc' }}"/>
+                                        <i t-attf-class="fa fa-filter ms-1 {{ state.filters[col.path] ? 'text-primary' : 'text-muted opacity-50' }}"/>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.report.groups" t-as="grp" t-key="grp_index">
+                                    <tr t-if="grp.label">
+                                        <td class="fw-bold bg-200" t-att-colspan="state.report.columns.length" t-esc="grp.label"/>
                                     </tr>
-                                </thead>
-                                <tbody>
                                     <tr t-foreach="grp.rows" t-as="row" t-key="row_index">
                                         <td t-foreach="row" t-as="cell" t-key="cell_index"
                                             t-att-class="cell.n !== null ? 'text-end' : ''" t-esc="cell.d"/>
@@ -132,19 +151,68 @@
                                         <td t-foreach="grp.totals" t-as="tot" t-key="tot_index"
                                             t-att-class="tot.n !== null ? 'text-end' : ''" t-esc="tot.d"/>
                                     </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </t>
-                    <table t-if="state.report.has_grand" class="table table-sm table-bordered">
-                        <tbody>
-                            <tr class="fw-bold table-active">
-                                <td t-foreach="state.report.grand" t-as="tot" t-key="tot_index"
-                                    t-att-class="tot.n !== null ? 'text-end' : ''" t-esc="tot.d"/>
-                            </tr>
-                        </tbody>
-                    </table>
+                                </t>
+                                <tr t-if="state.report.has_grand and state.report.groups.length" class="fw-bold table-active">
+                                    <td t-foreach="state.report.grand" t-as="tot" t-key="tot_index"
+                                        t-att-class="tot.n !== null ? 'text-end' : ''" t-esc="tot.d"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div t-if="!state.report.groups.length" class="alert alert-info mt-2">No data to show.</div>
                 </t>
+
+                <div t-if="state.column" class="o_rd_backdrop" t-on-click.self="() => this.state.column = null">
+                    <div class="card o_rd_popup">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <h6 class="mb-0" t-esc="state.column.label"/>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-light" t-on-click="() => this.setSort('asc')">
+                                    <i class="fa fa-sort-amount-asc"/> Ascending
+                                </button>
+                                <button class="btn btn-sm btn-light" t-on-click="() => this.setSort('desc')">
+                                    <i class="fa fa-sort-amount-desc"/> Descending
+                                </button>
+                                <button class="btn btn-sm btn-light" t-on-click="() => this.setSort(null)">No sorting</button>
+                            </div>
+
+                            <t t-if="state.column.kind === 'choice' and state.column.choices.length">
+                                <input class="form-control" placeholder="Search..." t-model="state.draft.query"/>
+                                <div class="o_rd_choices">
+                                    <label t-foreach="this.choices" t-as="value" t-key="value" class="d-flex gap-2">
+                                        <input type="checkbox" t-att-checked="state.draft.selected.includes(value)"
+                                               t-on-change="() => this.toggleChoice(value)"/>
+                                        <span t-esc="value || '-'"/>
+                                    </label>
+                                </div>
+                            </t>
+                            <t t-elif="state.column.kind === 'number'">
+                                <select class="form-select" t-model="state.draft.op">
+                                    <option value="between">Between</option>
+                                    <option value="eq">Equals</option>
+                                    <option value="gt">Greater than</option>
+                                    <option value="lt">Less than</option>
+                                </select>
+                                <input type="number" step="any" class="form-control" t-model="state.draft.value"/>
+                                <input t-if="state.draft.op === 'between'" type="number" step="any" class="form-control"
+                                       t-model="state.draft.value2"/>
+                            </t>
+                            <t t-elif="state.column.kind === 'date'">
+                                <label class="mb-0">From</label>
+                                <input type="date" class="form-control" t-model="state.draft.value"/>
+                                <label class="mb-0">To</label>
+                                <input type="date" class="form-control" t-model="state.draft.value2"/>
+                            </t>
+                            <input t-else="" class="form-control" placeholder="Contains..." t-model="state.draft.value"/>
+
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" t-on-click="() => this.applyFilter()">Apply</button>
+                                <button class="btn btn-light" t-on-click="() => this.removeFilter(state.column.path)">Remove filter</button>
+                                <button class="btn btn-light" t-on-click="() => this.state.column = null">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </t>
             <div t-if="state.config and !state.config.enabled and !state.config.redirect_action"
                  class="alert alert-info m-3">

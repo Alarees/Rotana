@@ -15,6 +15,12 @@ class RotanaReportsDashboardController(http.Controller):
     @http.route('/rotana_reports/export/<string:fmt>', type='http', auth='user', methods=['POST'])
     def export(self, fmt, payload, **kw):
         params = json.loads(payload)
+        # a download request does not carry the company switcher selection:
+        # read it from the 'cids' cookie, as Odoo's own controllers do
+        cids = request.cookies.get('cids', str(request.env.company.id))
+        request.update_context(
+            allowed_company_ids=[int(c) for c in cids.split('-') if c],
+            rd_options=params.get('options') or {})
         result = request.env['rotana.report.dashboard'].build_report(
             params['dashboard'], params['report_key'], params['date_from'], params['date_to'])
         filename = f"{result['title']}_{result['date_from']}_{result['date_to']}"

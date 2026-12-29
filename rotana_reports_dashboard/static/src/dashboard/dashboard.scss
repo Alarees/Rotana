@@ -3,8 +3,36 @@
         max-height: 320px;
         overflow-y: auto;
     }
+    .o_rd_search {
+        max-width: 320px;
+    }
+    .o_rd_scroll {
+        max-height: 70vh;
+        overflow: auto;
+    }
     .o_sd_table th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
         white-space: nowrap;
         background: var(--o-gray-200, #eee);
+    }
+    .o_rd_backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.3);
+    }
+    .o_rd_popup {
+        width: min(420px, 92vw);
+        max-height: 90vh;
+        overflow: auto;
+    }
+    .o_rd_choices {
+        max-height: 240px;
+        overflow: auto;
     }
 }

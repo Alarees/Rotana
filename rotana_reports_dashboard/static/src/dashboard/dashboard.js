@@ -17,6 +17,7 @@ export class RotanaReportsDashboard extends Component {
         this.action = useService("action");
         const act = this.props.action || {};
         this.dashboard = (act.params && act.params.dashboard) || (act.context && act.context.dashboard);
+        this.requestId = 0;
         const today = isoDate(new Date());
         this.state = useState({
             config: null,
@@ -28,6 +29,11 @@ export class RotanaReportsDashboard extends Component {
             panelOpen: false,
             edit: [],
             level: { parent: "", crumbs: [], fields: [], search: "" },
+            search: "",
+            filters: {},
+            sort: null,
+            column: null,
+            draft: {},
         });
         onWillStart(async () => {
             this.state.config = await this.orm.call("rotana.report.dashboard", "get_config", [this.dashboard]);
@@ -49,23 +55,46 @@ export class RotanaReportsDashboard extends Component {
         });
     }
 
+    // plain copy of the search / filter / sort options sent to the server
+    get options() {
+        return JSON.parse(JSON.stringify({
+            search: this.state.search.trim(),
+            filters: Object.values(this.state.filters),
+            sort: this.state.sort,
+        }));
+    }
+
     async loadReport() {
+        const requestId = ++this.requestId;
         this.state.loading = true;
         try {
-            this.state.report = await this.orm.call("rotana.report.dashboard", "get_report", [
-                this.dashboard,
-                this.state.active,
-                this.state.dateFrom,
-                this.state.dateTo,
-            ]);
+            const report = await this.orm.call(
+                "rotana.report.dashboard",
+                "get_report",
+                [this.dashboard, this.state.active, this.state.dateFrom, this.state.dateTo],
+                { context: { rd_options: this.options } }
+            );
+            // ignore answers that arrive after a newer request
+            if (requestId === this.requestId) {
+                this.state.report = report;
+            }
         } finally {
             this.state.loading = false;
         }
     }
 
+    resetOptions() {
+        clearTimeout(this.searchTimer);
+        this.state.search = "";
+        this.state.filters = {};
+        this.state.sort = null;
+        this.state.column = null;
+    }
+
     async selectTab(key) {
         this.state.active = key;
         this.state.panelOpen = false;
+        this.resetOptions();
         await this.loadReport();
     }
 
@@ -92,9 +121,90 @@ export class RotanaReportsDashboard extends Component {
                     report_key: this.state.active,
                     date_from: this.state.dateFrom,
                     date_to: this.state.dateTo,
+                    options: this.options,
                 }),
             },
         });
+    }
+
+    // ---- search, filters, sorting --------------------------------------
+    onSearch(ev) {
+        this.state.search = ev.target.value;
+        clearTimeout(this.searchTimer);
+        this.searchTimer = setTimeout(() => this.loadReport(), 400);
+    }
+
+    openColumn(col) {
+        const flt = this.state.filters[col.path] || {};
+        const isList = flt.op === "in";
+        this.state.draft = {
+            op: flt.op || "between",
+            value: isList ? "" : flt.value || "",
+            value2: flt.value2 || "",
+            selected: isList ? [...flt.value] : [],
+            query: "",
+        };
+        this.state.column = col;
+    }
+
+    get choices() {
+        const query = (this.state.draft.query || "").trim().toLowerCase();
+        return (this.state.column.choices || [])
+            .filter((v) => !query || v.toLowerCase().includes(query))
+            .slice(0, 100);
+    }
+
+    toggleChoice(value) {
+        const selected = this.state.draft.selected;
+        const index = selected.indexOf(value);
+        if (index < 0) {
+            selected.push(value);
+        } else {
+            selected.splice(index, 1);
+        }
+    }
+
+    async applyFilter() {
+        const col = this.state.column;
+        const draft = this.state.draft;
+        const base = { path: col.path, label: col.label };
+        let filter = null;
+        if (col.kind === "choice" && col.choices.length) {
+            if (draft.selected.length) {
+                filter = { ...base, op: "in", value: [...draft.selected] };
+            }
+        } else if (col.kind === "number" || col.kind === "date") {
+            if (draft.value !== "" || draft.value2 !== "") {
+                const op = col.kind === "date" ? "between" : draft.op;
+                filter = { ...base, op, value: draft.value, value2: draft.value2 };
+            }
+        } else if (draft.value) {
+            filter = { ...base, op: "contains", value: draft.value };
+        }
+        if (filter) {
+            this.state.filters[col.path] = filter;
+        } else {
+            delete this.state.filters[col.path];
+        }
+        this.state.column = null;
+        await this.loadReport();
+    }
+
+    async removeFilter(path) {
+        delete this.state.filters[path];
+        this.state.column = null;
+        await this.loadReport();
+    }
+
+    async setSort(dir) {
+        this.state.sort = dir ? { path: this.state.column.path, dir } : null;
+        this.state.column = null;
+        await this.loadReport();
+    }
+
+    async clearAll() {
+        this.resetOptions();
+        await this.loadReport();
     }
 
     // ---- column chooser -------------------------------------------------
@@ -147,18 +257,33 @@ export class RotanaReportsDashboard extends Component {
         this.state.edit.splice(target, 0, item);
     }
 
+    // forget filters / sorting of columns that are no longer shown
+    pruneOptions(paths) {
+        for (const path of Object.keys(this.state.filters)) {
+            if (!paths.includes(path)) {
+                delete this.state.filters[path];
+            }
+        }
+        if (this.state.sort && !paths.includes(this.state.sort.path)) {
+            this.state.sort = null;
+        }
+    }
+
     async saveColumns() {
+        const paths = this.state.edit.map((c) => c.path);
         await this.orm.call("rotana.report.dashboard", "save_columns", [
             this.dashboard,
             this.state.active,
-            this.state.edit.map((c) => c.path),
+            paths,
         ]);
+        this.pruneOptions(paths);
         this.state.panelOpen = false;
         await this.loadReport();
     }
 
     async resetColumns() {
         await this.orm.call("rotana.report.dashboard", "reset_columns", [this.dashboard, this.state.active]);
+        this.resetOptions();
         this.state.panelOpen = false;
         await this.loadReport();
     }
