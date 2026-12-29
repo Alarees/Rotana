@@ -1,4 +1,9 @@
+// Colors come from Odoo's SCSS variables, which are recompiled with the dark
+// palette when the user enables dark mode. Do not hard-code colors here.
 .o_rotana_dashboard {
+    // native widgets (date picker, checkboxes, scrollbars) follow the theme
+    color-scheme: if(lightness($o-gray-200) < 50%, dark, light);
+
     .o_sd_fieldlist {
         max-height: 320px;
         overflow-y: auto;
@@ -15,7 +20,7 @@
         top: 0;
         z-index: 2;
         white-space: nowrap;
-        background: var(--o-gray-200, #eee);
+        background: $o-gray-200;
     }
     .o_rd_backdrop {
         position: fixed;
@@ -24,7 +29,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(0, 0, 0, 0.3);
+        background: rgba(0, 0, 0, 0.45);
     }
     .o_rd_popup {
         width: min(420px, 92vw);
