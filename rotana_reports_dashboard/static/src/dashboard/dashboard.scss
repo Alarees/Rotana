@@ -22,22 +22,17 @@
         white-space: nowrap;
         background: $o-gray-200;
     }
-    .o_rd_backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 1050;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0, 0, 0, 0.45);
+    // stays visible above the table while the page scrolls
+    .o_rd_panel {
+        position: sticky;
+        top: 0;
+        z-index: 3;
     }
-    .o_rd_popup {
-        width: min(420px, 92vw);
-        max-height: 90vh;
-        overflow: auto;
+    .o_rd_input {
+        width: 130px;
     }
     .o_rd_choices {
-        max-height: 240px;
+        max-height: 110px;
         overflow: auto;
     }
 }
