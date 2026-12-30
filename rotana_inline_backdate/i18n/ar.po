@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+#. module: rotana_inline_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_stock_picking__rotana_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_sale_order__rotana_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_purchase_order__rotana_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_rotana_backdate_mixin__rotana_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_rotana_backdate_log__backdate
+msgid "Backdate"
+msgstr "التاريخ الرجعي"
+
+#. module: rotana_inline_backdate
+#: model:ir.actions.act_window,name:rotana_inline_backdate.action_backdate_log
+#: model:ir.ui.menu,name:rotana_inline_backdate.menu_backdate_log
+msgid "Backdate Log"
+msgstr "سجل التاريخ الرجعي"
+
+#. module: rotana_inline_backdate
+#: model:res.groups,name:rotana_inline_backdate.group_backdate
+msgid "Inline Backdate"
+msgstr "صلاحية التاريخ الرجعي"
+
+#. module: rotana_inline_backdate
+#: model_terms:ir.ui.view,arch_db:rotana_inline_backdate.view_picking_form
+msgid "This transfer will be validated with the backdate"
+msgstr "سيتم تأكيد هذه الحركة بالتاريخ الرجعي"
