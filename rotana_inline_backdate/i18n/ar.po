@@ -5,8 +5,7 @@ msgstr ""
 
 #. module: rotana_inline_backdate
 #: model:ir.model.fields,field_description:rotana_inline_backdate.field_stock_picking__rotana_backdate
-#: model:ir.model.fields,field_description:rotana_inline_backdate.field_sale_order__rotana_backdate
-#: model:ir.model.fields,field_description:rotana_inline_backdate.field_purchase_order__rotana_backdate
+#: model:ir.model.fields,field_description:rotana_inline_backdate.field_mrp_production__rotana_backdate
 #: model:ir.model.fields,field_description:rotana_inline_backdate.field_rotana_backdate_mixin__rotana_backdate
 #: model:ir.model.fields,field_description:rotana_inline_backdate.field_rotana_backdate_log__backdate
 msgid "Backdate"
@@ -27,3 +26,14 @@ msgstr "صلاحية التاريخ الرجعي"
 #: model_terms:ir.ui.view,arch_db:rotana_inline_backdate.view_picking_form
 msgid "This transfer will be validated with the backdate"
 msgstr "سيتم تأكيد هذه الحركة بالتاريخ الرجعي"
+
+#. module: rotana_inline_backdate
+#: model_terms:ir.ui.view,arch_db:rotana_inline_backdate.view_production_form
+msgid "This order will be produced with the backdate"
+msgstr "سيتم تنفيذ أمر التصنيع بالتاريخ الرجعي"
+
+#. module: rotana_inline_backdate
+#: model_terms:ir.ui.view,arch_db:rotana_inline_backdate.view_sale_form
+#: model_terms:ir.ui.view,arch_db:rotana_inline_backdate.view_purchase_form
+msgid "This order will be confirmed with a past date. Its order date is the backdate."
+msgstr "سيتم تأكيد الأمر بتاريخ سابق. تاريخ الأمر هو تاريخ الأثر الرجعي."
