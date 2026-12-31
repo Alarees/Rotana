@@ -105,6 +105,14 @@ export class RotanaReportsDashboard extends Component {
         await this.loadReport();
     }
 
+    async setYesterday() {
+        const day = new Date();
+        day.setDate(day.getDate() - 1);
+        this.state.dateFrom = isoDate(day);
+        this.state.dateTo = isoDate(day);
+        await this.loadReport();
+    }
+
     async setMonth() {
         const now = new Date();
         this.state.dateFrom = isoDate(new Date(now.getFullYear(), now.getMonth(), 1));

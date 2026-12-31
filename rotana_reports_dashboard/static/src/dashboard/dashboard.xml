@@ -19,7 +19,10 @@
                     <input type="date" class="form-control w-auto" t-model="state.dateTo"/>
                     <button class="btn btn-primary" t-on-click="() => this.loadReport()">Refresh</button>
                     <button class="btn btn-light" t-on-click="() => this.setToday()">Today</button>
+                    <button class="btn btn-light" t-on-click="() => this.setYesterday()">Yesterday</button>
                     <button class="btn btn-light" t-on-click="() => this.setMonth()">This Month</button>
+                    <input type="search" class="form-control o_rd_search" placeholder="Search..."
+                           t-att-value="state.search" t-on-input="(ev) => this.onSearch(ev)"/>
                     <span class="flex-grow-1"/>
                     <button class="btn btn-secondary" t-on-click="() => this.togglePanel()">
                         <i class="fa fa-columns"/> Columns
@@ -32,16 +35,14 @@
                     </button>
                 </div>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <input type="search" class="form-control o_rd_search" placeholder="Search..."
-                           t-att-value="state.search" t-on-input="(ev) => this.onSearch(ev)"/>
+                <div t-if="state.search or state.sort or Object.keys(state.filters).length"
+                     class="d-flex flex-wrap align-items-center gap-2 mb-3">
                     <t t-foreach="Object.values(state.filters)" t-as="flt" t-key="flt.path">
                         <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.removeFilter(flt.path)">
                             <i class="fa fa-filter"/> <t t-esc="flt.label"/> <i class="fa fa-times"/>
                         </button>
                     </t>
-                    <button t-if="state.search or state.sort or Object.keys(state.filters).length"
-                            class="btn btn-sm btn-light" t-on-click="() => this.clearAll()">Clear all</button>
+                    <button class="btn btn-sm btn-light" t-on-click="() => this.clearAll()">Clear all</button>
                 </div>
 
                 <div t-if="state.panelOpen" class="card mb-3">
