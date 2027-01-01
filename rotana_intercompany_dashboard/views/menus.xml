@@ -10,5 +10,6 @@
     <menuitem id="menu_rotana_intercompany_dashboard"
               name="Center Reconciliation"
               action="action_rotana_intercompany_dashboard"
+              web_icon="rotana_intercompany_dashboard,static/description/icon.png"
               groups="rotana_intercompany_dashboard.group_intercompany_user"/>
 </odoo>
