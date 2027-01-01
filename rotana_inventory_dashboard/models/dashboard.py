@@ -48,11 +48,13 @@ class RotanaReportDashboard(models.AbstractModel):
 
     # ------------------------------------------------------------------
     def _inventory_quantities_rows(self, rdef, date_from, date_to):
-        """One row per (warehouse, product) that moved during the period.
+        """One row per (warehouse, product) that moved during the period
+        or has a non-zero balance at the end of it.
 
         in  = quantity entering an internal location of the warehouse from outside it
         out = quantity leaving an internal location of the warehouse to outside it
         opening = (in - out) of all done moves before date_from
+        balance = opening + in - out
         Internal locations that belong to no warehouse are grouped apart.
         """
         start, end = self._day_bounds(date_from, date_to)
@@ -86,8 +88,16 @@ class RotanaReportDashboard(models.AbstractModel):
         period = collect(base + [('date', '>=', start), ('date', '<=', end)])
         before = collect(base + [('date', '<', start)])
 
-        keys = [k for k, (q_in, q_out) in period.items()
-                if not (float_is_zero(q_in, 6) and float_is_zero(q_out, 6))]
+        # show items that moved in the period or still have stock, so the
+        # warehouse total of the balance column covers all of its stock
+        keys = []
+        for key in set(period) | set(before):
+            q_in, q_out = period.get(key, (0.0, 0.0))
+            b_in, b_out = before.get(key, (0.0, 0.0))
+            moved = not (float_is_zero(q_in, 6) and float_is_zero(q_out, 6))
+            if moved or not float_is_zero(b_in - b_out + q_in - q_out, 6):
+                keys.append(key)
+
         products = self.env['product.product'].browse(list({k[1] for k in keys})).with_context(
             display_default_code=False)
         product_by_id = {p.id: p for p in products}
@@ -98,7 +108,7 @@ class RotanaReportDashboard(models.AbstractModel):
         for wh_id, prod_id in sorted(keys, key=lambda k: (
                 k[0], product_by_id[k[1]].default_code or '', product_by_id[k[1]].display_name)):
             product = product_by_id[prod_id]
-            q_in, q_out = period[(wh_id, prod_id)]
+            q_in, q_out = period.get((wh_id, prod_id), (0.0, 0.0))
             b_in, b_out = before.get((wh_id, prod_id), (0.0, 0.0))
             opening = b_in - b_out
             wh_name = warehouses[wh_id].name if wh_id else _("Locations without warehouse")
